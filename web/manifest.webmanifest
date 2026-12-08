@@ -1,0 +1,16 @@
+{
+  "name": "PulseDeck · 电脑伴侣",
+  "short_name": "PulseDeck",
+  "description": "通过 USB 数据线查看电脑状态、同步歌词并遥控电脑。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05080D",
+  "theme_color": "#05080D",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseDeck 新用户教程</title>
+<style>
+  :root {
+    --ink: #13211f;
+    --muted: #657571;
+    --mint: #0e9b73;
+    --mint-dark: #0a6e53;
+    --line: #dbe6e2;
+    --soft: #f4f9f7;
+    --amber: #b97a1d;
+  }
+  * { box-sizing: border-box; }
+  html { background: #e9efec; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #e9efec;
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: var(--mint-dark); text-decoration: none; }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 18px auto;
+    padding: 17mm 16mm 15mm;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(15, 35, 29, .12);
+    position: relative;
+    overflow: hidden;
+  }
+  .page::after {
+    content: "PulseDeck · 插线即用";
+    position: absolute;
+    left: 16mm; right: 16mm; bottom: 7mm;
+    padding-top: 3mm;
+    border-top: 1px solid var(--line);
+    color: #9bacA7;
+    font-size: 8pt;
+    letter-spacing: .08em;
+  }
+  .cover { padding-top: 24mm; }
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: -120px -80px auto auto;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,155,115,.20), rgba(14,155,115,0));
+  }
+  .cover::after { content: none; }
+  .brandline { display: flex; align-items: center; gap: 10px; color: var(--mint-dark); font-weight: 700; letter-spacing: .04em; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    border: 1px solid rgba(14,155,115,.32);
+    background: #effbf6;
+  }
+  .logo svg { width: 26px; height: 26px; fill: none; stroke: var(--mint-dark); stroke-width: 1.8; stroke-linecap: round; }
+  h1 {
+    margin: 28mm 0 0;
+    font-size: 40pt;
+    line-height: 1.08;
+    letter-spacing: -.06em;
+    font-weight: 800;
+  }
+  h1 span { color: var(--mint); }
+  .sub {
+    margin: 8mm 0 0;
+    max-width: 145mm;
+    color: #40534e;
+    font-size: 15pt;
+    line-height: 1.7;
+  }
+  .meta {
+    margin-top: 14mm;
+    display: flex; flex-wrap: wrap; gap: 5mm 12mm;
+    color: var(--muted); font-size: 9.5pt;
+  }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .cover-package {
+    margin-top: 14mm;
+    padding: 6mm 7mm;
+    border: 1px solid #bfe6d7;
+    border-radius: 5mm;
+    background: linear-gradient(135deg, #f2fcf8, #fbfefd);
+  }
+  .cover-package strong { display: block; margin-bottom: 3mm; color: var(--mint-dark); font-size: 11pt; }
+  .cover-package p { margin: 0; font-size: 10pt; color: #40534e; }
+  .cover-package code { background: #e8f6f0; padding: .5mm 1.5mm; border-radius: 1.5mm; }
+  .cover-note { margin-top: 8mm; color: #9baca7; font-size: 8.5pt; }
+
+  h2 {
+    margin: 0 0 5mm;
+    font-size: 22pt;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+  }
+  h2 .num {
+    display: inline-grid; place-items: center;
+    width: 9mm; height: 9mm;
+    margin-right: 3mm;
+    border-radius: 3mm;
+    color: #fff; background: var(--mint);
+    font-size: 11pt;
+    vertical-align: 1mm;
+  }
+  h3 { margin: 6mm 0 2mm; font-size: 12pt; letter-spacing: -.01em; }
+  p { margin: 0 0 3.2mm; }
+  .lead { color: #465a54; font-size: 11pt; }
+  .muted { color: var(--muted); }
+  .small { font-size: 9pt; }
+  .kicker { color: var(--mint-dark); font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2mm; }
+  .rule { height: 1px; background: var(--line); margin: 5mm 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card {
+    padding: 5mm;
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    background: var(--soft);
+    break-inside: avoid;
+  }
+  .card strong { display: block; margin-bottom: 1.5mm; font-size: 10.5pt; }
+  .card p { margin: 0; color: #4c5e59; font-size: 9.5pt; }
+  .step {
+    display: grid; grid-template-columns: 9mm 1fr; gap: 4mm;
+    padding: 4mm 0;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .step:last-child { border-bottom: 0; }
+  .step-no {
+    width: 9mm; height: 9mm; border-radius: 3mm;
+    display: grid; place-items: center;
+    color: #fff; background: var(--mint);
+    font-weight: 700; font-size: 10pt;
+  }
+  .step strong { display: block; font-size: 11pt; margin-bottom: .5mm; }
+  .step p { margin: 0; color: #4c5e59; font-size: 9.7pt; }
+  .callout {
+    margin: 5mm 0;
+    padding: 4.5mm 5mm;
+    border-left: 1.2mm solid var(--mint);
+    border-radius: 0 3mm 3mm 0;
+    background: #f2fbf7;
+    break-inside: avoid;
+  }
+  .callout.warn { border-left-color: var(--amber); background: #fff9ed; }
+  .callout strong { display: block; margin-bottom: 1mm; font-size: 10pt; }
+  .callout p { margin: 0; font-size: 9.5pt; color: #465a54; }
+  .package-table, .data-table { width: 100%; border-collapse: collapse; margin: 4mm 0; font-size: 9.3pt; }
+  .package-table th, .package-table td { border-bottom: 1px solid var(--line); padding: 2.4mm 2mm; text-align: left; vertical-align: top; }
+  .package-table th { color: var(--muted); font-weight: 600; font-size: 8.5pt; }
+  .package-table code { font-size: 8.7pt; background: #f0f7f4; padding: .4mm 1.2mm; border-radius: 1.2mm; }
+  .checklist { list-style: none; padding: 0; margin: 3mm 0; }
+  .checklist li { position: relative; padding-left: 6mm; margin-bottom: 2mm; font-size: 9.8pt; }
+  .checklist li::before {
+    content: "✓";
+    position: absolute; left: 0; top: 0;
+    color: var(--mint); font-weight: 800;
+  }
+  .screenshot { margin: 4mm 0 5mm; break-inside: avoid; }
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3mm;
+    border: 1px solid #cfdcd7;
+    box-shadow: 0 3px 10px rgba(15,35,29,.08);
+  }
+  .screenshot figcaption { margin-top: 2mm; color: #899b95; font-size: 8.5pt; text-align: center; }
+  .quickstart {
+    margin-top: 8mm;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm;
+  }
+  .quickstart div {
+    padding: 3.5mm 3mm;
+    border: 1px solid var(--line);
+    border-radius: 3mm;
+    background: #fff;
+  }
+  .quickstart b { display: block; color: var(--mint-dark); font-size: 9pt; margin-bottom: 1mm; }
+  .quickstart span { color: #52645e; font-size: 8.5pt; line-height: 1.55; }
+  .faq { border-top: 1px solid var(--line); padding: 3.5mm 0; break-inside: avoid; }
+  .faq strong { display: block; font-size: 10.5pt; margin-bottom: 1mm; }
+  .faq p { margin: 0; color: #4c5e59; font-size: 9.4pt; }
+  .footer-last { margin-top: 8mm; color: var(--muted); font-size: 9pt; text-align: center; }
+  .page.tight { padding-top: 13mm; }
+  .page.tight h2 { margin-bottom: 3mm; }
+  .page.tight .card { padding: 4mm; }
+  .page.tight .callout { margin: 3.5mm 0; }
+  .page.tight .package-table { margin: 2.5mm 0; }
+  .page-break { break-before: page; }
+  .no-break { break-inside: avoid; }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="page cover">
+  <div class="brandline">
+    <span class="logo"><svg viewBox="0 0 32 32"><path d="M2 18c3.4 0 4.2-7 7.2-7s3 13 6.1 13 3.4-16 6.4-16 2.7 10 5.3 10h5"/></svg></span>
+    PULSEDECK
+  </div>
+  <h1>新用户<br><span>上手教程</span></h1>
+  <p class="sub">一根 USB 线，把手机变成电脑的状态屏、歌词屏、文件传输助手和快捷启动面板。</p>
+  <div class="meta">
+    <span>版本 <b>1.2.0</b></span>
+    <span>适用 <b>Windows 10 / 11</b></span>
+    <span>手机 <b>Android 8+</b></span>
+    <span>连接 <b>USB 数据线</b></span>
+  </div>
+  <div class="cover-package">
+    <strong>安装包已随教程附带</strong>
+    <p>
+      Android 安装包：<code>PulseDeck.apk</code><br>
+      Windows 标准版：<code>PulseDeck-v1.2.0-win64.zip</code>（需要 Python 3.11 – 3.12）<br>
+      Windows 便携版：<code>PulseDeck-v1.2.0-win64-portable.zip</code>（自带 Python，免安装）
+    </p>
+  </div>
+  <div class="quickstart">
+    <div><b>01 解压</b><span>把完整包解压到普通文件夹</span></div>
+    <div><b>02 装依赖</b><span>双击 setup.bat</span></div>
+    <div><b>03 装手机</b><span>开 USB 调试，运行 install.bat</span></div>
+    <div><b>04 插线</b><span>运行一次自动连接，之后即插即用</span></div>
+  </div>
+  <p class="cover-note">建议先完整阅读第 2–5 页，再开始安装。遇到问题直接翻到后面的“常见问题”。</p>
+</section>
+
+<!-- ============================== BEFORE START ============================== -->
+<section class="page tight">
+  <div class="kicker">Before you start</div>
+  <h2><span class="num">1</span>开始前准备</h2>
+  <p class="lead">PulseDeck 由两部分组成：电脑端 Agent 和 Android App。电脑负责读取真实数据，手机只负责显示和遥控。</p>
+
+  <div class="grid3">
+    <div class="card"><strong>Windows 电脑</strong><p>Windows 10 / 11 x64；推荐 8 GB 以上内存。</p></div>
+    <div class="card"><strong>Python</strong><p>标准版 3.11 – 3.12；便携版内置运行时，无需安装。</p></div>
+    <div class="card"><strong>Android 手机</strong><p>Android 8+；系统 WebView 保持较新版本。</p></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>数据线必须能传数据</strong>
+    <p>很多充电线只能供电、不能传输文件。插上后电脑要能识别到手机，否则换一根线或换一个 USB 口。</p>
+  </div>
+
+  <h3>完整包里有什么</h3>
+  <table class="package-table">
+    <tr><th>文件 / 文件夹</th><th>用途</th></tr>
+    <tr><td><code>PulseDeck.apk</code></td><td>Android 手机端安装包</td></tr>
+    <tr><td><code>setup.bat</code></td><td>标准版安装 Python 依赖；便携版自带运行时，可跳过</td></tr>
+    <tr><td><code>install.bat</code></td><td>通过 USB 把 APK 安装到手机</td></tr>
+    <tr><td><code>install_quick_connect.bat</code></td><td>开启登录后自动连接（无窗口）</td></tr>
+    <tr><td><code>start.bat</code></td><td>手动启动电脑端；有 <code>runtime\</code> 时优先使用内置 Python</td></tr>
+    <tr><td><code>check_device.bat</code></td><td>检查手机是否被 adb 识别</td></tr>
+    <tr><td><code>pc\</code></td><td>电脑端程序与自带 adb</td></tr>
+    <tr><td><code>data\</code></td><td>运行后自动生成：歌词缓存、传输文件、配置</td></tr>
+  </table>
+
+  <p class="small muted">建议解压到 <code>D:\PulseDeck</code> 这类普通目录，不要放在 <code>C:\Program Files</code>，避免权限拦截。</p>
+
+  <h3>两台设备的关系</h3>
+  <p>手机和电脑通过 USB 数据线直连。电脑端通过 <code>adb reverse</code> 把本机服务映射到手机，手机访问 <code>127.0.0.1:18765</code>。不需要 Wi-Fi、不需要输入 IP、数据不经过公网。</p>
+</section>
+
+<!-- ============================== PC SETUP ============================== -->
+<section class="page">
+  <div class="kicker">Computer setup</div>
+  <h2><span class="num">2</span>安装电脑端</h2>
+  <div class="step">
+    <div class="step-no">1</div>
+    <div><strong>解压完整包</strong><p>标准版解压 <code>PulseDeck-v1.2.0-win64.zip</code>；不想装 Python 就解压 <code>PulseDeck-v1.2.0-win64-portable.zip</code>。两种都解压到普通文件夹，例如 <code>D:\PulseDeck</code>。不要只把 exe/bat 单独拖出来，<code>pc\</code> 和 <code>web\</code> 必须保持完整。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">2</div>
+    <div><strong>安装依赖（标准版）</strong><p>标准版双击 <code>setup.bat</code>，用系统 Python 安装 FastAPI、uvicorn、psutil、winsdk、pycaw、httpx、numpy、soundcard 等依赖。便携版跳过这一步，内置运行时已经装好。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">3</div>
+    <div><strong>确认 Python（标准版）</strong><p>标准版在命令提示符输入 <code>python --version</code>，应显示 3.11 – 3.12。便携版不需要 Python：<code>start.bat</code> 会自动使用 <code>runtime\python.exe</code>。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">4</div>
+    <div><strong>手动启动一次（可选）</strong><p>双击 <code>start.bat</code> 可以看到启动日志。第一次安装建议先这样启动一次，确认没有红色报错；之后可以关掉，改用自动连接。</p></div>
+  </div>
+
+  <div class="callout">
+    <strong>电脑端会读取什么？</strong>
+    <p>CPU、内存、磁盘、网络、GPU、电池、进程、Windows 媒体会话、系统音量、窗口列表等。频谱使用 Windows 音频回环在本机计算，只发送 32 个归一化数值，不保存原始音频。</p>
+  </div>
+
+  <h3>电脑端启动成功的标志</h3>
+  <ul class="checklist">
+    <li>窗口显示“服务已就绪，等待手机连接”</li>
+    <li>浏览器能打开 <code>http://127.0.0.1:18765</code> 看到本机预览</li>
+    <li>没有端口 18765 被占用的报错</li>
+  </ul>
+  <p class="muted small">Windows 防火墙不需要开放端口：服务只监听 127.0.0.1，通过 USB 通道访问。</p>
+</section>
+
+<!-- ============================== PHONE SETUP ============================== -->
+<section class="page">
+  <div class="kicker">Phone setup</div>
+  <h2><span class="num">3</span>准备手机并安装 App</h2>
+
+  <div class="step">
+    <div class="step-no">1</div>
+    <div><strong>打开开发者选项</strong><p>设置 → 关于手机 → 连续点击“版本号”7 次。然后进入“系统 → 开发者选项”。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">2</div>
+    <div><strong>打开 USB 调试</strong><p>打开 <b>USB 调试</b>。小米 / 红米 / POCO 还需要打开 <b>USB 安装</b>；部分机型需要登录小米账号或等待 7 天。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">3</div>
+    <div><strong>用数据线连接电脑</strong><p>插上后手机弹“允许 USB 调试吗？”→ 勾选“始终允许”→ 确定。USB 用途建议选择“传输文件 / MTP”。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">4</div>
+    <div><strong>检查连接</strong><p>双击电脑上的 <code>check_device.bat</code>，设备状态应为 <code>device</code>。如果是 <code>unauthorized</code>，回到手机点允许。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">5</div>
+    <div><strong>安装 APK</strong><p>双击 <code>install.bat</code> 自动安装。若提示 <code>INSTALL_FAILED_USER_RESTRICTED</code>，打开开发者选项里的“USB 安装”，或把根目录 <code>PulseDeck.apk</code> 复制到手机手动安装。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">6</div>
+    <div><strong>第一次打开</strong><p>安装完成后 App 可能会自动打开；如果显示“正在寻找电脑”，等几秒，电脑端会自动建立通道。</p></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>小米 / 红米常见限制</strong>
+    <p>除了 USB 调试，还需要允许“USB 安装”。部分系统会要求插入 SIM 卡、登录小米账号或等待授权。安装时手机上的确认弹窗要点允许。</p>
+  </div>
+
+  <div class="callout">
+    <strong>不想用数据线安装？</strong>
+    <p>把 <code>PulseDeck.apk</code> 发到手机（微信文件传输助手、网盘、数据线复制均可），在手机上点击安装。后续数据连接仍然需要 USB 调试。</p>
+  </div>
+</section>
+
+<!-- ============================== PLUG AND PLAY ============================== -->
+<section class="page">
+  <div class="kicker">Plug & play</div>
+  <h2><span class="num">4</span>开启插线即连</h2>
+  <p class="lead">这是 PulseDeck 最舒服的用法：电脑登录后自动在后台运行，插上数据线就连接，不需要每次开程序。</p>
+
+  <div class="step">
+    <div class="step-no">1</div>
+    <div><strong>运行一次自动连接</strong><p>双击 <code>install_quick_connect.bat</code>。它会在 Windows 启动文件夹创建 <code>PulseDeck USB.lnk</code>，登录后无窗口启动 Agent。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">2</div>
+    <div><strong>当前这次先启动</strong><p>如果现在还没有运行服务，双击一次 <code>start.bat</code>；或者注销再登录。之后每次开机登录都会自动启动，不需要再点。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">3</div>
+    <div><strong>插上数据线</strong><p>约 1 秒检测手机，自动建立 <code>adb reverse</code>、唤醒手机并打开 App。手机顶部会显示 <b>USB · 已连接</b>。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">4</div>
+    <div><strong>拔插 / 重启</strong><p>拔掉再插上会自动恢复。电脑重启后，只要登录进入桌面，后台 Agent 会自动启动；如果停在登录界面没有进入桌面，则不会启动。</p></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>为什么需要先登录 Windows？</strong>
+    <p>媒体会话、系统音频、窗口操作都必须在已登录的用户会话里运行。这是 Windows 的限制，不是 App 的问题。</p>
+  </div>
+
+  <h3>自动连接状态</h3>
+  <table class="package-table">
+    <tr><th>状态</th><th>含义 / 处理</th></tr>
+    <tr><td>USB · 已连接</td><td>正常，手机和电脑已建立 WebSocket 与 adb reverse</td></tr>
+    <tr><td>正在寻找电脑</td><td>电脑端未启动、USB 调试未授权、数据线不支持或 adb 正在恢复；等 5–10 秒，仍不行运行 check_device.bat</td></tr>
+    <tr><td>unauthorized</td><td>手机上点“允许 USB 调试”，勾选始终允许</td></tr>
+  </table>
+
+  <p class="small muted">PulseDeck 会使用自己的 <code>data\adb-tmp</code> 临时目录；adb server 卡住时会自动重启 adb。你不需要手动清理临时文件。</p>
+</section>
+
+<!-- ============================== TOUR HOME ============================== -->
+<section class="page">
+  <div class="kicker">Interface tour · 1</div>
+  <h2><span class="num">5</span>概览页：一眼掌握</h2>
+  <p class="lead">默认锁定横屏，适合把手机横放在支架上。左侧是固定导航，中间是当前播放，右侧是电脑状态和快捷操作。</p>
+  <figure class="screenshot">
+    <img src="screenshots/home.png" alt="PulseDeck 概览页">
+    <figcaption>概览：播放器、实时频谱、CPU / 内存 / 网络 / 显卡、快捷操作、电脑任务栏</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><strong>播放器</strong><p>显示歌曲、歌手、当前歌词和进度；上方是实时 32 段频谱。</p></div>
+    <div class="card"><strong>电脑状态</strong><p>CPU、内存、网络、显卡；右上角显示在线时长、进程数和音量。</p></div>
+    <div class="card"><strong>快捷操作</strong><p>锁定电脑、关闭屏幕、剪贴板、传输助手，以及「打开网址」和「截取电脑屏幕」。</p></div>
+    <div class="card"><strong>电脑任务栏</strong><p>底部显示电脑当前可见窗口，点一下把该窗口切到前台。</p></div>
+  </div>
+  <h3>右划：快捷启动</h3>
+  <p>在概览页从左向右划，会进入「快捷启动」页；向右划回来，或点左上角返回箭头。底部任务栏右侧也有「右划 · 快捷启动」提示。</p>
+  <div class="callout">
+    <strong>外观与桌面时钟（1.1 新增）</strong>
+    <p>右上角齿轮打开「外观与设置」：主题色、歌词字号、时钟显示秒、界面动效和屏幕常亮。轻触顶部时间会进入大字桌面时钟；也可以从工具页「电脑操作 → 桌面时钟」进入。详见第 12 节。</p>
+  </div>
+</section>
+
+<!-- ============================== LYRICS ============================== -->
+<section class="page">
+  <div class="kicker">Interface tour · 2</div>
+  <h2><span class="num">6</span>歌词页与声音</h2>
+  <p class="lead">电脑上播放的歌曲会自动出现在歌词页。左侧是控制区，右侧是大字歌词。</p>
+  <figure class="screenshot">
+    <img src="screenshots/lyrics.png" alt="PulseDeck 歌词页">
+    <figcaption>歌词页：同步歌词、音量滑块、实时频谱、播放控制</figcaption>
+  </figure>
+  <div class="grid3">
+    <div class="card"><strong>自动匹配</strong><p>从 LRCLIB 匹配逐行歌词，没有逐行歌词时显示纯文本。</p></div>
+    <div class="card"><strong>点歌词跳转</strong><p>点某一句歌词，电脑播放器会跳到对应时间。</p></div>
+    <div class="card"><strong>音频控制</strong><p>歌词页左侧直接调节电脑音量、静音；频谱随系统音频回环实时变化。</p></div>
+  </div>
+  <div class="callout">
+    <strong>频谱没有反应？</strong>
+    <p>频谱读取默认输出设备的 Windows 音频回环。独占音频模式、部分虚拟声卡或没有声音时可能没有数据；换回默认扬声器/耳机即可。</p>
+  </div>
+  <div class="callout">
+    <strong>歌词和声音不同步？</strong>
+    <p>用歌词页底部的 <b>−0.3s / +0.3s</b> 微调，设置会保存在手机上。没有歌词时点“重新匹配”再试。</p>
+  </div>
+</section>
+
+<!-- ============================== LAUNCHER ============================== -->
+<section class="page">
+  <div class="kicker">Quick launch</div>
+  <h2><span class="num">7</span>快捷启动：手机一键开电脑软件</h2>
+  <p class="lead">在概览页右划进入。软件列表自动来自 Windows 开始菜单，也可以自己增删。</p>
+  <figure class="screenshot">
+    <img src="screenshots/launcher.png" alt="PulseDeck 快捷启动">
+    <figcaption>快捷启动：点应用卡片，电脑立即启动对应软件</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><strong>点一下启动</strong><p>手机点卡片，电脑端调用对应快捷方式，软件在电脑上打开。</p></div>
+    <div class="card"><strong>管理应用</strong><p>点右上角“管理”，搜索、添加、移除任意开始菜单软件。</p></div>
+    <div class="card"><strong>默认应用</strong><p>首次使用会放入常用软件；可以在管理页改成自己的常用工具。</p></div>
+    <div class="card"><strong>配置保存在电脑</strong><p>选择结果保存在 <code>data\launcher\launcher.json</code>，只传应用名称，不传安装路径。</p></div>
+  </div>
+  <div class="callout">
+    <strong>找不到某款软件？</strong>
+    <p>在 Windows 开始菜单给该程序创建快捷方式，回到管理页点“刷新列表”即可。具体管理方法见下一页。</p>
+  </div>
+</section>
+
+<!-- ============================== LAUNCHER MANAGE ============================== -->
+<section class="page">
+  <div class="kicker">Quick launch · manage</div>
+  <h2><span class="num">8</span>管理快捷启动</h2>
+  <p class="lead">点快捷启动页右上角“管理”，可以搜索、添加或移除软件；修改会立即保存到电脑。</p>
+  <figure class="screenshot">
+    <img src="screenshots/launcher-manage.png" alt="管理快捷启动">
+    <figcaption>管理：搜索并添加 / 移除软件；列表来自 Windows 开始菜单</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><strong>搜索</strong><p>应用很多时，直接输入软件名筛选。</p></div>
+    <div class="card"><strong>添加 / 移除</strong><p>点每行右侧按钮；回到快捷启动页即可看到变化。</p></div>
+    <div class="card"><strong>刷新列表</strong><p>新安装了软件，点“刷新列表”重新扫描开始菜单。</p></div>
+    <div class="card"><strong>配置位置</strong><p>保存在电脑 <code>data\launcher\launcher.json</code>。</p></div>
+  </div>
+  <div class="callout">
+    <strong>快捷启动只发送应用名称</strong>
+    <p>手机端不会拿到软件的本地安装路径；启动动作在电脑端完成。</p>
+  </div>
+</section>
+
+<!-- ============================== TRANSFER ============================== -->
+<section class="page">
+  <div class="kicker">Transfer assistant</div>
+  <h2><span class="num">9</span>文件传输助手</h2>
+  <p class="lead">像微信「文件传输助手」一样，电脑和手机在同一个聊天里互发文字和文件，历史保存在电脑。</p>
+  <div class="grid2">
+    <figure class="screenshot">
+      <img src="screenshots/transfer.png" alt="手机传输助手">
+      <figcaption>手机：PulseDeck → 传输</figcaption>
+    </figure>
+    <figure class="screenshot">
+      <img src="screenshots/transfer-pc.png" alt="电脑网页传输助手">
+      <figcaption>电脑网页：http://127.0.0.1:18765/transfer</figcaption>
+    </figure>
+  </div>
+  <h3>电脑端入口</h3>
+  <div class="grid3">
+    <div class="card"><strong>网页</strong><p>浏览器打开 <code>http://127.0.0.1:18765/transfer</code>。</p></div>
+    <div class="card"><strong>桌面快捷方式</strong><p>运行 <code>create_transfer_shortcut.bat</code>，桌面出现「PulseDeck 传输助手」。</p></div>
+    <div class="card"><strong>命令行</strong><p><code>open_transfer.bat</code> 会自动启动服务并打开网页。</p></div>
+  </div>
+  <h3>怎么用</h3>
+  <ul class="checklist">
+    <li>手机打开「传输」页，电脑打开网页或桌面快捷方式。</li>
+    <li>直接输入文字发送；电脑端也可以把文件拖进聊天窗口。</li>
+    <li>手机点「+」选择文件，文件会传到电脑的 <code>data\transfer\</code>。</li>
+    <li>电脑发来的文件，在手机上点下载按钮，保存到 <code>Download/PulseDeck/</code>。</li>
+    <li>两台手机/平板都插电脑时，传输页顶部会显示两台设备；在同一个聊天里互发即可。</li>
+    <li>聊天记录、文件列表都在电脑上持久保存；不需要登录账号。</li>
+  </ul>
+  <div class="callout">
+    <strong>只在局域网 / USB 内</strong>
+    <p>传输助手只监听 127.0.0.1，不经过公网。不要把 18765 端口映射到外网。</p>
+  </div>
+</section>
+
+<!-- ============================== TWO DEVICES ============================== -->
+<section class="page">
+  <div class="kicker">Two devices · transfer</div>
+  <h2><span class="num">10</span>两台设备：有线互传</h2>
+  <p class="lead">手机和平板都插到同一台电脑：传输页共享同一个聊天，互发文字和文件；每条消息显示发送设备名。</p>
+  <figure class="screenshot">
+    <img src="screenshots/transfer.png" alt="两台设备文件互传">
+    <figcaption>传输页顶部会显示两台设备；在同一个聊天里互发文字和文件</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><strong>双机互传</strong><p>两台设备共享同一个传输聊天；发送者显示设备名，自己的消息靠右、对方的靠左。</p></div>
+    <div class="card"><strong>文件怎么走</strong><p>手机 A 发的文件先存到电脑 <code>data\transfer\</code>，平板 B 在同一个聊天里直接下载。</p></div>
+    <div class="card"><strong>连接方式</strong><p>两台都插同一台电脑；不需要 Wi-Fi，也不支持一根线直连两台设备。</p></div>
+    <div class="card"><strong>设备显示</strong><p>传输页顶部会列出已连接设备；多台设备同时连接时也能分清是谁发的。</p></div>
+  </div>
+  <div class="callout">
+    <strong>三步使用</strong>
+    <p>1. 两台设备都插电脑并打开 App；2. 都打开「传输」页；3. 任一台发文字/文件，另一台在同一个聊天里收到。</p>
+  </div>
+</section>
+
+<!-- ============================== SYSTEM PAGES ============================== -->
+<section class="page">
+  <div class="kicker">More panels</div>
+  <h2><span class="num">11</span>性能、进程与工具</h2>
+  <div class="grid2">
+    <div class="card"><strong>性能</strong><p>CPU 每核心柱状图、90 秒负载曲线、内存、磁盘读写、网络、GPU 温度 / 显存 / 功耗。</p></div>
+    <div class="card"><strong>进程</strong><p>前 40 个进程，按 CPU / 内存排序；显示 PID 和占用。</p></div>
+    <div class="card"><strong>清理内存</strong><p>只整理后台进程工作集，不结束程序；显示上次清理时间和释放量。</p></div>
+    <div class="card"><strong>工具</strong><p>剪贴板双向同步、电脑操作、网址打开、电脑屏幕截屏、设备信息和连接诊断。</p></div>
+  </div>
+  <figure class="screenshot">
+    <img src="screenshots/processes.png" alt="PulseDeck 进程页">
+    <figcaption>进程与清理：三列进程列表，一键释放内存</figcaption>
+  </figure>
+  <h3>剪贴板与网址</h3>
+  <p>工具页可以读取手机剪贴板发到电脑，也可以读取电脑剪贴板复制到手机。概览页的「打开网址」快捷方式会优先读取手机剪贴板里的链接，在电脑默认浏览器打开。</p>
+  <div class="callout">
+    <strong>清理说明</strong>
+    <p>清理只调用 Windows 工作集整理，不杀进程；部分大型程序可能需要重新加载页面。正在编辑的内容请先保存。</p>
+  </div>
+</section>
+
+<!-- ============================== APPEARANCE / DESK MODE / SCREEN ============================== -->
+<section class="page tight">
+  <div class="kicker">Personalize · desk mode</div>
+  <h2><span class="num">12</span>主题、桌面时钟与截屏</h2>
+  <p class="lead">1.1 新增：换主题色、调歌词字号，把手机变成一块安静的桌面时钟，还可以远程看一眼电脑屏幕。</p>
+
+  <div class="grid2">
+    <figure class="screenshot">
+      <img src="screenshots/settings.png" alt="外观与设置">
+      <figcaption>右上角齿轮：主题色、歌词字号、显示与动效</figcaption>
+    </figure>
+    <figure class="screenshot">
+      <img src="screenshots/ambient.png" alt="桌面时钟">
+      <figcaption>桌面时钟：时间、日期、正在播放和电脑状态</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><strong>主题色</strong><p>薄荷 / 冰川 / 紫罗兰 / 暖橙 / 玫瑰，只换强调色，不改变深色底。</p></div>
+    <div class="card"><strong>歌词字号</strong><p>小 / 标准 / 大 / 超大；歌词页和首页歌词同步变化。</p></div>
+    <div class="card"><strong>显示与动效</strong><p>时钟显示秒、关闭界面动效，以及「屏幕常亮」开关。</p></div>
+  </div>
+
+  <h3>桌面时钟</h3>
+  <p>轻触页面顶部的<b>时间</b>，或在工具页点「电脑操作 → 桌面时钟」。画面显示大字时间、日期、当前歌曲、CPU / 内存 / 网络和电量；轻触任意位置退出。画面每分钟会轻微移动几像素，减少 OLED 烧屏。</p>
+
+  <h3>电脑截屏</h3>
+  <figure class="screenshot">
+    <img src="screenshots/pc-screen.png" alt="电脑屏幕截屏">
+    <figcaption>工具页「电脑屏幕」：截取全屏，在手机上预览或保存到 Download/PulseDeck/</figcaption>
+  </figure>
+  <p class="small muted">截屏只在点按时发生，图片经 USB 回到手机，不会上传；电脑端在 <code>data\screens</code> 保留最近 24 张，方便在电脑上再查看。</p>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section class="page">
+  <div class="kicker">Troubleshooting</div>
+  <h2><span class="num">13</span>常见问题</h2>
+
+  <div class="faq">
+    <strong>手机一直显示「正在寻找电脑」</strong>
+    <p>1）确认电脑端服务在运行：登录后会自动隐藏启动；也可以双击 <code>start.bat</code> 看日志。<br>
+    2）运行 <code>check_device.bat</code>，确认手机是 <code>device</code> 而不是 <code>unauthorized</code>。<br>
+    3）换一根能传数据的线，换一个 USB 口；手机 USB 用途选“传输文件”。<br>
+    4）等 5–10 秒：PulseDeck 会自动重启卡住的 adb server。仍不行重启电脑后再试。</p>
+  </div>
+  <div class="faq">
+    <strong>手机没有弹出 USB 调试授权</strong>
+    <p>撤销 USB 调试授权后重新插线；确认数据线支持传输；小米机型还要打开“USB 安装”。</p>
+  </div>
+  <div class="faq">
+    <strong>安装时报 INSTALL_FAILED_USER_RESTRICTED</strong>
+    <p>小米 / 红米 / POCO 常见。打开开发者选项里的“USB 安装”，部分系统需要登录小米账号或“USB 调试（安全设置）”，然后重启手机再安装。</p>
+  </div>
+  <div class="faq">
+    <strong>提示端口 18765 被占用</strong>
+    <p>通常已经有一个 PulseDeck 在运行。检查任务管理器里的 python / PulseDeck，或重启电脑；不要在同一个端口再启动第二个实例。</p>
+  </div>
+  <div class="faq">
+    <strong>频谱不动 / 没有歌词</strong>
+    <p>频谱依赖默认输出设备的音频回环；独占音频或虚拟声卡可能没有数据。歌词来自 LRCLIB，需要电脑联网；没有逐行歌词时会显示纯文本。</p>
+  </div>
+  <div class="faq">
+    <strong>电脑重启后要手动开吗？</strong>
+    <p>不需要，但要先登录 Windows 进入桌面。登录后后台 Agent 自动启动；如果停在登录界面，Windows 不会运行用户级程序。</p>
+  </div>
+  <div class="faq">
+    <strong>App 忘记密码 / 需要账号吗？</strong>
+    <p>不需要账号。PulseDeck 没有登录、没有云同步；所有数据都在本机。</p>
+  </div>
+</section>
+
+<!-- ============================== SECURITY / UNINSTALL ============================== -->
+<section class="page">
+  <div class="kicker">Security & cleanup</div>
+  <h2><span class="num">14</span>安全、数据与卸载</h2>
+
+  <h3>安全边界</h3>
+  <ul class="checklist">
+    <li>电脑端只监听 <code>127.0.0.1:18765</code>，不会暴露到局域网或公网。</li>
+    <li>手机通过 USB 的 <code>adb reverse</code> 访问电脑，不经过路由器。</li>
+    <li>没有账号、没有遥测；只有歌词匹配会联网请求 LRCLIB。</li>
+    <li>频谱在本机计算，只发送 32 个归一化频段值，不保存原始音频。</li>
+    <li>文件传输助手的文件只保存在电脑 <code>data\transfer\</code>，手机下载保存到 <code>Download/PulseDeck/</code>。</li>
+    <li>电脑截屏只在点按时发生，图片经 USB 回到手机，并保留在电脑 <code>data\screens</code>。</li>
+  </ul>
+
+  <h3>数据目录</h3>
+  <table class="package-table">
+    <tr><th>目录</th><th>内容</th></tr>
+    <tr><td><code>data\lyrics</code></td><td>歌词缓存</td></tr>
+    <tr><td><code>data\uploads</code></td><td>手机传到电脑的旧文件</td></tr>
+    <tr><td><code>data\transfer</code></td><td>文件传输助手聊天记录与文件</td></tr>
+    <tr><td><code>data\launcher</code></td><td>快捷启动选择</td></tr>
+    <tr><td><code>data\screens</code></td><td>电脑截屏（最近 24 张）</td></tr>
+    <tr><td><code>data\adb-tmp</code></td><td>PulseDeck 专用 adb 临时目录</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>版本与安装包</strong>
+    <p>PulseDeck 1.2.0 · Windows 电脑端 + Android 手机端<br>
+    APK：<code>PulseDeck.apk</code> · 完整包：<code>PulseDeck-v1.2.0-win64.zip</code></p>
+  </div>
+</section>
+
+<!-- ============================== UNINSTALL ============================== -->
+<section class="page">
+  <div class="kicker">Uninstall & handover</div>
+  <h2><span class="num">15</span>卸载与收尾</h2>
+  <p class="lead">不再使用时，建议按顺序关闭自动连接、退出服务，再删除程序目录。</p>
+
+  <div class="step">
+    <div class="step-no">1</div>
+    <div><strong>关闭自动连接</strong><p>删除 Windows 启动文件夹里的 <code>PulseDeck USB.lnk</code>，或运行 <code>remove_autostart.bat</code>。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">2</div>
+    <div><strong>退出电脑端</strong><p>任务管理器结束 python / PulseDeck 相关进程，或重启电脑。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">3</div>
+    <div><strong>卸载手机 App</strong><p>在手机应用管理里卸载 PulseDeck。</p></div>
+  </div>
+  <div class="step">
+    <div class="step-no">4</div>
+    <div><strong>删除程序目录</strong><p>确认没有需要保留的传输文件后，删除整个 PulseDeck 文件夹。</p></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>先备份再删除</strong>
+    <p>传输助手的聊天文件在 <code>data&#92;transfer\</code>，手机下载文件在 <code>Download/PulseDeck/</code>。删除程序目录前先确认不需要这些内容。</p>
+  </div>
+
+  <p class="footer-last">插上数据线，手机就是电脑的第二块屏。<br>PulseDeck · 2026</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#05080D">
+<meta name="color-scheme" content="dark">
+<title>PulseDeck · 电脑伴侣</title>
+<script>
+  /* apply saved appearance before the first paint */
+  (function () {
+    try {
+      var saved = JSON.parse(localStorage.getItem('pulse.settings') || '{}');
+      var root = document.documentElement;
+      if (saved.theme) root.dataset.theme = saved.theme;
+      if (saved.lyric) root.dataset.lyric = saved.lyric;
+      root.dataset.motion = saved.motion === false ? 'off' : 'on';
+    } catch (_) {}
+  })();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.2Z"/></symbol>
+  <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M5 6h14M5 11h9M5 16h12M5 21h6"/><path d="M18.5 14.5v4.2a2.2 2.2 0 1 1-1.5-2.1"/></symbol>
+  <symbol id="i-perf" viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.1 13 2.6-8H21"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-process" viewBox="0 0 24 24"><path d="M5 5h14M5 9h14M5 13h14M5 17h8"/><circle cx="17.5" cy="17" r="2"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14" stroke-width="2"/><path d="M19 6 9.5 12 19 18V6Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14" stroke-width="2"/><path d="M5 6l9.5 6L5 18V6Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 8l2.4 4L14 8"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4.1l2.2-2.2a4.5 4.5 0 0 0-6.4-6.4L10.8 7"/><path d="M14 10a4.5 4.5 0 0 0-6.4-.1l-2.2 2.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4v-5Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4v-5Z"/><path d="m16 10 4 4M20 10l-4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.1A7 7 0 0 1 19 9M17.9 15.9A7 7 0 0 1 5 15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 21V3M12 3l-3 3M12 3l3 3"/><path d="M12 8 8 11v3M12 13l4-3V7"/><circle cx="12" cy="21" r="1.6" fill="currentColor" stroke="none"/><rect x="6.4" y="14" width="3.2" height="3.2" rx=".7"/><circle cx="16" cy="6" r="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9v4M12 16.5v.5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-ram" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="9" rx="1.5"/><path d="M7 16v2M11 16v2M15 16v2M19 16v2M7 10v3M11 10v3M15 10v3M19 10v3"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9a13 13 0 0 1 17 0M6.5 12.5a8.7 8.7 0 0 1 11 0M9.5 16a4.3 4.3 0 0 1 5 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.5v4M20.5 12h-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M20 10h1.5v4H20M6 10v4M9.5 10v4"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.6"/><path d="m8.4 7 1.5-2.6h4.2L15.6 7"/><circle cx="12" cy="13.3" r="3.4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v10M7.5 9.5 12 14l4.5-4.5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+</svg>
+
+<div class="app" id="app" data-tab="home">
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M2 18c3.4 0 4.2-7 7.2-7s3 13 6.1 13 3.4-16 6.4-16 2.7 10 5.3 10h5"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>PulseDeck</h1>
+        <p id="brandSub">电脑伴侣</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="conn-pill" id="connPill" type="button" aria-label="连接状态与诊断">
+        <span class="conn-dot"></span>
+        <span id="connText">连接中</span>
+      </button>
+      <button class="topbar-btn" id="settingsBtn" type="button" aria-label="外观与设置" aria-haspopup="dialog">
+        <svg class="icon"><use href="#i-settings"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ============================== HOME ============================== -->
+    <section class="page page-home is-active" id="page-home" aria-label="概览">
+      <div class="hello">
+        <div>
+          <div class="eyebrow" id="greeting">晚上好</div>
+          <h2 class="hello-title" id="helloTitle">电脑状态，一眼掌握</h2>
+        </div>
+      </div>
+
+      <article class="player-card" id="playerCard" aria-label="正在播放">
+        <div class="player-backdrop" id="playerBackdrop" aria-hidden="true"></div>
+        <div class="player-inner">
+          <div class="player-head">
+            <span class="card-label"><span class="live-dot"></span> NOW PLAYING</span>
+            <span class="source" id="playerSource">—</span>
+          </div>
+
+          <div class="player-main">
+            <div class="cover-shell">
+              <div class="cover-fallback" id="coverFallback"><span>♫</span></div>
+              <img id="homeCover" alt="" draggable="false">
+              <div class="cover-shine" aria-hidden="true"></div>
+            </div>
+            <div class="player-meta">
+              <h3 id="homeTitle">电脑现在很安静</h3>
+              <p id="homeArtist">打开播放器，歌词会同步到这里</p>
+              <div class="eq" id="eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="now-lyric" id="nowLyricWrap">
+            <p class="lyric-current" id="homeLyric">播放一首歌，让这里亮起来</p>
+            <p class="lyric-next" id="homeLyricNext"></p>
+            <button class="lyric-link" id="lyricLink" type="button">全屏歌词 <svg class="icon"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+
+          <div class="spectrum-strip" aria-hidden="true">
+            <canvas class="spectrum-canvas" id="homeSpectrum" height="32"></canvas>
+          </div>
+
+          <div class="seek-wrap home-seek-wrap">
+            <input class="seek" id="homeSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+            <div class="times">
+              <span id="homePosition">0:00</span>
+              <span id="homeDuration">0:00</span>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button class="control-sm" id="homePrev" type="button" aria-label="上一首"><svg class="icon"><use href="#i-prev"></use></svg></button>
+            <button class="control-play" id="homeToggle" type="button" aria-label="播放或暂停"><svg class="icon" id="homeToggleIcon"><use href="#i-play"></use></svg></button>
+            <button class="control-sm" id="homeNext" type="button" aria-label="下一首"><svg class="icon"><use href="#i-next"></use></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-head home-stats-head">
+        <h3>此刻的电脑</h3>
+        <span class="section-note" id="statStamp">1 秒前更新</span>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card" data-accent="mint">
+          <div class="stat-top"><span>CPU</span><svg class="icon"><use href="#i-cpu"></use></svg></div>
+          <strong class="stat-value" id="homeCpu">--<small>%</small></strong>
+          <canvas class="spark" data-spark="cpu" height="34"></canvas>
+          <div class="stat-foot" id="homeCpuFoot">等待数据</div>
+        </article>
+        <article class="stat-card" data-accent="blue">
+          <div class="stat-top"><span>内存</span><svg class="icon"><use href="#i-ram"></use></svg></div>
+          <strong class="stat-value" id="homeRam">--<small>%</small></strong>
+          <canvas class="spark" data-spark="ram" height="34"></canvas>
+          <div class="stat-foot" id="homeRamFoot">等待数据</div>
+        </article>
+        <article class="stat-card" data-accent="amber">
+          <div class="stat-top"><span>网络</span><svg class="icon"><use href="#i-wifi"></use></svg></div>
+          <strong class="stat-value stat-value-sm" id="homeNet">--</strong>
+          <canvas class="spark" data-spark="down" height="34"></canvas>
+          <div class="stat-foot" id="homeNetFoot">↓ -- · ↑ --</div>
+        </article>
+        <article class="stat-card" data-accent="violet" id="homeFourthCard">
+          <div class="stat-top"><span id="homeFourthLabel">显卡</span><svg class="icon" id="homeFourthIcon"><use href="#i-disk"></use></svg></div>
+          <strong class="stat-value" id="homeFourthValue">--<small>%</small></strong>
+          <canvas class="spark" data-spark="gpu" height="34"></canvas>
+          <div class="stat-foot" id="homeFourthFoot">等待数据</div>
+        </article>
+      </div>
+
+      <div class="system-strip" id="systemStrip">
+        <div class="strip-item"><svg class="icon"><use href="#i-clock"></use></svg><span>在线</span><strong id="homeUptime">--</strong></div>
+        <div class="strip-item"><svg class="icon"><use href="#i-cpu"></use></svg><span>进程</span><strong id="homeProc">--</strong></div>
+        <div class="strip-item" id="homeBatteryItem" hidden><svg class="icon"><use href="#i-battery"></use></svg><span>电量</span><strong id="homeBattery">--</strong></div>
+        <div class="strip-item"><svg class="icon"><use href="#i-volume"></use></svg><span>音量</span><strong id="homeVolume">--</strong></div>
+      </div>
+
+      <div class="section-head home-quick-head"><h3>快捷操作</h3></div>
+      <div class="quick-grid">
+        <button class="quick-btn" id="quickLock" type="button"><span class="quick-ico"><svg class="icon"><use href="#i-lock"></use></svg></span><span><strong>锁定电脑</strong><small>离开一下</small></span></button>
+        <button class="quick-btn" id="quickMonitor" type="button"><span class="quick-ico"><svg class="icon"><use href="#i-monitor"></use></svg></span><span><strong>关闭屏幕</strong><small>省电模式</small></span></button>
+        <button class="quick-btn" id="quickClip" type="button"><span class="quick-ico"><svg class="icon"><use href="#i-clipboard"></use></svg></span><span><strong>剪贴板</strong><small>双向同步</small></span></button>
+        <button class="quick-btn" id="quickFiles" type="button"><span class="quick-ico"><svg class="icon"><use href="#i-transfer"></use></svg></span><span><strong>传输助手</strong><small>电脑 ↔ 手机</small></span></button>
+        <button class="quick-btn quick-wide" id="quickUrl" type="button"><span class="quick-ico"><svg class="icon"><use href="#i-link"></use></svg></span><span><strong>打开网址</strong><small>在电脑浏览器打开</small></span></button>
+        <button class="quick-btn quick-wide" id="quickScreen" type="button"><span class="quick-ico"><svg class="icon"><use href="#i-camera"></use></svg></span><span><strong>截取电脑屏幕</strong><small>在手机上查看</small></span></button>
+      </div>
+
+      <div class="pc-taskbar" id="pcTaskbar">
+        <div class="pc-taskbar-head">
+          <strong>电脑任务栏</strong>
+          <span class="pc-taskbar-head-right"><i>右划 · 快捷启动</i><span id="taskbarCount">--</span></span>
+        </div>
+        <div class="pc-taskbar-list" id="taskbarList">
+          <div class="taskbar-empty">正在读取电脑窗口…</div>
+        </div>
+      </div>
+
+      <p class="footer-note">数据经 USB 数据线直连 · 不上传云端</p>
+    </section>
+
+
+    <!-- ============================== QUICK LAUNCH ============================== -->
+    <section class="page page-launcher" id="page-launcher" aria-label="快捷启动">
+      <div class="launcher-head">
+        <div class="launcher-head-left">
+          <button class="icon-btn launcher-back" id="launcherBack" type="button" aria-label="返回概览"><svg class="icon launcher-back-arrow"><use href="#i-chevron-right"></use></svg></button>
+          <div><div class="eyebrow">QUICK LAUNCH</div><h2 class="page-title">快捷启动</h2></div>
+        </div>
+        <div class="launcher-head-right">
+          <span id="launcherCount">-- 个应用</span>
+          <button class="btn small" id="launcherManage" type="button">管理</button>
+        </div>
+      </div>
+      <div class="launcher-main" id="launcherMain">
+        <div class="launcher-grid" id="launcherGrid"></div>
+      </div>
+      <div class="launcher-manage" id="launcherManagePanel" hidden>
+        <div class="launcher-manage-bar">
+          <div class="input-shell launcher-search"><svg class="icon"><use href="#i-search"></use></svg><input id="launcherSearch" type="search" placeholder="搜索电脑软件" autocomplete="off"></div>
+          <button class="btn primary small" id="launcherRefresh" type="button">刷新列表</button>
+        </div>
+        <div class="launcher-list" id="launcherList"></div>
+        <p class="panel-hint">列表来自 Windows 开始菜单；点「添加」把软件放到快捷启动页。</p>
+      </div>
+    </section>
+
+    <!-- ============================== LYRICS ============================== -->
+    <section class="page page-lyrics" id="page-lyrics" aria-label="歌词">
+      <div class="lyrics-ambient" id="lyricsAmbient" aria-hidden="true"></div>
+      <header class="lyrics-head">
+        <button class="icon-btn" id="lyricsHome" type="button" aria-label="回到概览"><svg class="icon"><use href="#i-chevron-down"></use></svg></button>
+        <div class="mini-track">
+          <div class="mini-cover"><img id="lyricsCover" alt=""><span>♫</span></div>
+          <div class="mini-text">
+            <h2 id="lyricsTitle">等待播放</h2>
+            <p id="lyricsArtist">歌词会在这里逐行亮起</p>
+          </div>
+        </div>
+        <button class="icon-btn" id="lyricsRefresh" type="button" aria-label="重新匹配歌词"><svg class="icon"><use href="#i-refresh"></use></svg></button>
+      </header>
+
+      <div class="lyrics-meta">
+        <span class="lyrics-source" id="lyricsSource"><span class="mini-dot"></span> LRCLIB</span>
+        <button class="offset-pill" id="offsetPill" type="button">延迟 +0.0s</button>
+      </div>
+
+      <div class="lyrics-stage">
+        <div class="lyrics-viewport" id="lyricsViewport">
+          <div class="lyrics-scroll" id="lyricsScroll">
+            <div class="lyrics-lines" id="lyricsLines"></div>
+            <div class="lyrics-plain" id="lyricsPlain"></div>
+          </div>
+        </div>
+        <div class="lyrics-empty" id="lyricsEmpty">
+          <div class="empty-orbit"><svg class="icon"><use href="#i-lyrics"></use></svg></div>
+          <h3 id="lyricsEmptyTitle">还没有歌词</h3>
+          <p id="lyricsEmptyText">在电脑上播放一首歌，这里会自动同步。</p>
+          <button class="text-btn" id="lyricsRetry" type="button">重新匹配</button>
+        </div>
+      </div>
+
+      <div class="lyrics-bottom">
+        <div class="lyrics-mixer">
+          <div class="lyrics-mixer-head"><span>电脑音量</span><strong id="volPercent">--%</strong></div>
+          <div class="lyrics-mixer-row">
+            <button class="icon-btn lyrics-mute" id="volumeMute" type="button" aria-label="静音"><svg class="icon" id="volumeIcon"><use href="#i-volume"></use></svg></button>
+            <input class="volume-seek" id="volumeSlider" type="range" min="0" max="100" step="1" value="0" aria-label="系统音量">
+          </div>
+          <p class="lyrics-mixer-hint" id="volumeHint">拖动调节电脑音量</p>
+        </div>
+        <canvas class="spectrum-canvas lyrics-spectrum" id="lyricsSpectrum" height="22" aria-hidden="true"></canvas>
+        <div class="seek-wrap">
+          <input class="seek" id="lyricsSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+          <div class="times"><span id="lyricsPosition">0:00</span><span id="lyricsDuration">0:00</span></div>
+        </div>
+        <div class="lyrics-transport">
+          <div class="offset-actions">
+            <button class="mini-pill" type="button" data-offset="-300">−0.3s</button>
+            <button class="mini-pill" type="button" data-offset="300">+0.3s</button>
+          </div>
+          <div class="transport transport-compact">
+            <button class="control-sm" id="lyricsPrev" type="button" aria-label="上一首"><svg class="icon"><use href="#i-prev"></use></svg></button>
+            <button class="control-play" id="lyricsToggle" type="button" aria-label="播放或暂停"><svg class="icon" id="lyricsToggleIcon"><use href="#i-play"></use></svg></button>
+            <button class="control-sm" id="lyricsNext" type="button" aria-label="下一首"><svg class="icon"><use href="#i-next"></use></svg></button>
+          </div>
+          <button class="icon-btn subtle" id="lyricsMore" type="button" aria-label="歌词选项"><svg class="icon"><use href="#i-more"></use></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PERFORMANCE ============================== -->
+    <section class="page page-perf" id="page-perf" aria-label="性能">
+      <div class="page-head">
+        <div><div class="eyebrow">LIVE METRICS</div><h2 class="page-title">电脑的呼吸</h2></div>
+        <span class="refresh-badge" id="perfRefresh"><span class="live-dot"></span> 实时</span>
+      </div>
+
+      <div class="rings">
+        <div class="ring-card">
+          <div class="ring" id="cpuRing"><div class="ring-core"><strong id="perfCpu">--</strong><span>%</span></div></div>
+          <div class="ring-label">CPU 负载</div>
+          <div class="ring-detail" id="perfCpuDetail">等待数据</div>
+        </div>
+        <div class="ring-card">
+          <div class="ring ring-blue" id="ramRing"><div class="ring-core"><strong id="perfRam">--</strong><span>%</span></div></div>
+          <div class="ring-label">内存占用</div>
+          <div class="ring-detail" id="perfRamDetail">等待数据</div>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head"><h3>负载走势</h3><span>最近 90 秒</span></div>
+        <canvas id="perfChart" height="160"></canvas>
+        <div class="legend"><span><i class="legend-mint"></i>CPU</span><span><i class="legend-blue"></i>内存</span><span class="legend-right" id="perfFreq">-- GHz</span></div>
+      </div>
+
+      <div class="panel core-panel">
+        <div class="panel-head"><h3>核心负载</h3><span id="perfCores">-- 线程</span></div>
+        <div class="core-bars" id="coreBars"></div>
+      </div>
+
+      <div class="perf-two">
+        <div class="panel">
+          <div class="panel-head"><h3>网络</h3><span id="perfNetTotal">--</span></div>
+          <div class="net-line"><span class="net-arrow down"><svg class="icon"><use href="#i-arrow-down"></use></svg></span><div><small>下载</small><strong id="perfDown">--</strong></div></div>
+          <div class="net-line"><span class="net-arrow up"><svg class="icon"><use href="#i-arrow-up"></use></svg></span><div><small>上传</small><strong id="perfUp">--</strong></div></div>
+          <canvas class="mini-chart" id="netChart" height="54"></canvas>
+        </div>
+        <div class="panel" id="gpuPanel">
+          <div class="panel-head"><h3>GPU</h3><span id="gpuName">--</span></div>
+          <div class="gpu-big"><strong id="gpuUsage">--</strong><span>%</span></div>
+          <div class="gpu-meta"><span id="gpuTemp">--°C</span><span id="gpuVram">-- GB</span></div>
+          <div class="thin-bar"><i id="gpuBar"></i></div>
+          <div class="gpu-power" id="gpuPower">-- W</div>
+          <canvas class="mini-chart gpu-chart" id="gpuChart" height="46"></canvas>
+        </div>
+      </div>
+
+      <div class="panel perf-disk">
+        <div class="panel-head"><h3>磁盘</h3><span id="diskLabel">C:</span></div>
+        <div class="disk-main">
+          <div><strong id="diskPercent">--</strong><span>%</span></div>
+          <div class="disk-copy"><span id="diskFree">-- 可用</span><span id="diskIO">读 -- · 写 --</span></div>
+        </div>
+        <div class="wide-bar"><i id="diskBar"></i></div>
+        <div class="volume-list" id="volumeList"></div>
+      </div>
+
+      <div class="panel perf-procs">
+        <div class="panel-head"><h3>占用最高的进程</h3><span id="procCount">-- 个进程</span></div>
+        <div class="proc-list" id="procList"></div>
+      </div>
+
+      <div class="host-card">
+        <div class="host-line"><span>主机</span><strong id="hostName">--</strong></div>
+        <div class="host-line"><span>系统</span><strong id="hostOs">--</strong></div>
+        <div class="host-line"><span>处理器</span><strong id="hostCpu">--</strong></div>
+        <div class="host-line"><span>局域网</span><strong id="hostIp">--</strong></div>
+        <div class="host-line"><span>启动于</span><strong id="hostBoot">--</strong></div>
+      </div>
+      <p class="footer-note">数据每秒刷新 · 温度来自可用的系统传感器</p>
+    </section>
+
+
+    <!-- ============================== PROCESSES ============================== -->
+    <section class="page page-processes" id="page-processes" aria-label="进程">
+      <div class="page-head process-head">
+        <div><div class="eyebrow">PROCESSES</div><h2 class="page-title">进程与清理</h2></div>
+        <button class="btn primary small" id="cleanupMemoryBtn" type="button"><svg class="icon"><use href="#i-ram"></use></svg>释放内存</button>
+      </div>
+      <div class="process-summary">
+        <div class="proc-sum"><span>内存占用</span><strong id="procMemory">--</strong><small id="procMemoryFree">-- 可用</small></div>
+        <div class="proc-sum"><span>进程总数</span><strong id="procTotal">--</strong><small>个进程</small></div>
+        <div class="proc-sum"><span>进程采样</span><strong id="procSample">--</strong><small>每 20 秒</small></div>
+        <div class="proc-sum"><span>上次清理</span><strong id="procLastClean">--</strong><small id="procLastCleanDetail">尚未清理</small></div>
+      </div>
+      <div class="panel process-panel">
+        <div class="panel-head">
+          <h3>占用最高的进程</h3>
+          <div class="proc-sort" id="procSort">
+            <button class="is-active" type="button" data-sort="cpu">CPU</button>
+            <button type="button" data-sort="mem">内存</button>
+          </div>
+        </div>
+        <div class="process-list-grid" id="processListFull"></div>
+        <p class="panel-hint">显示前 40 个进程。内存清理只整理工作集、不结束进程，部分程序可能会重新加载。</p>
+      </div>
+      <p class="footer-note">进程数据每 20 秒更新 · 清理不会关闭任何程序</p>
+    </section>
+
+
+    <!-- ============================== TRANSFER ============================== -->
+    <section class="page page-transfer" id="page-transfer" aria-label="传输">
+      <div class="transfer-head">
+        <div><div class="eyebrow">TRANSFER ASSISTANT</div><h2 class="page-title">文件传输助手</h2></div>
+        <span class="transfer-state" id="transferState"><i></i><span>本地直连</span></span>
+      </div>
+      <div class="transfer-peers" id="transferPeers"><span>正在读取设备…</span></div>
+      <div class="transfer-chat" id="transferChat"></div>
+      <div class="transfer-composer">
+        <button class="transfer-attach" id="transferAttach" type="button" aria-label="发送文件"><svg class="icon"><use href="#i-plus"></use></svg></button>
+        <input id="transferFileInput" type="file" multiple hidden>
+        <textarea id="transferInput" rows="1" placeholder="发消息，或把文件发到电脑…" aria-label="传输消息"></textarea>
+        <button class="transfer-send" id="transferSend" type="button">发送</button>
+      </div>
+    </section>
+
+    <!-- ============================== TOOLS ============================== -->
+    <section class="page page-tools" id="page-tools" aria-label="工具">
+      <div class="page-head">
+        <div><div class="eyebrow">CONTROL ROOM</div><h2 class="page-title">伸一只手过去</h2></div>
+        <span class="refresh-badge" id="toolsLinkBadge"><svg class="icon"><use href="#i-usb"></use></svg> 直连</span>
+      </div>
+
+      <div class="panel transfer-entry">
+        <div class="panel-head"><h3>文件传输助手</h3><span>电脑 ↔ 手机</span></div>
+        <button class="transfer-entry-btn" id="openTransferFromTools" type="button">
+          <span class="transfer-entry-ico"><svg class="icon"><use href="#i-transfer"></use></svg></span>
+          <span class="transfer-entry-copy"><strong>打开文件传输助手</strong><small>发消息和文件，电脑与手机实时同步</small></span>
+          <svg class="icon chevron"><use href="#i-chevron-right"></use></svg>
+        </button>
+        <p class="panel-hint">电脑端可打开 <code>http://127.0.0.1:18765/transfer</code>，或双击桌面的「PulseDeck 传输助手」。</p>
+      </div>
+
+      <div class="panel screen-panel">
+        <div class="panel-head"><h3>电脑屏幕</h3><span id="screenStamp">点一下拍张照</span></div>
+        <div class="screen-body">
+          <button class="screen-shot" id="screenShot" type="button">
+            <span class="screen-shot-ico"><svg class="icon"><use href="#i-camera"></use></svg></span>
+            <span><strong>截取电脑屏幕</strong><small>全屏画面 · 只走 USB</small></span>
+          </button>
+          <button class="screen-thumb" id="screenThumb" type="button" hidden aria-label="查看上一次截图">
+            <img id="screenThumbImg" alt="">
+          </button>
+        </div>
+      </div>
+
+      <div class="panel clipboard-panel">
+        <div class="panel-head"><h3>剪贴板</h3><span>双向同步</span></div>
+        <textarea class="clip-input" id="clipText" rows="3" placeholder="在手机上复制点什么，发到电脑…"></textarea>
+        <div class="btn-row">
+          <button class="btn" id="clipPastePhone" type="button"><svg class="icon"><use href="#i-clipboard"></use></svg>读取手机剪贴板</button>
+          <button class="btn primary" id="clipSend" type="button"><svg class="icon"><use href="#i-arrow-up"></use></svg>发到电脑</button>
+        </div>
+        <div class="pc-clip">
+          <div class="pc-clip-head"><span>电脑剪贴板</span><button class="text-btn" id="clipReadPc" type="button">读取</button></div>
+          <pre id="pcClipText">还没有读取</pre>
+          <button class="text-btn" id="clipCopyPhone" type="button"><svg class="icon"><use href="#i-copy"></use></svg>复制到手机</button>
+        </div>
+      </div>
+
+      <div class="panel ops-panel">
+        <div class="panel-head"><h3>电脑操作</h3><button class="text-btn panel-link" id="openAmbient" type="button"><svg class="icon"><use href="#i-clock"></use></svg>桌面时钟</button></div>
+        <div class="action-grid">
+          <button class="action-btn" id="toolLock" type="button"><span><svg class="icon"><use href="#i-lock"></use></svg></span><strong>锁定电脑</strong><small>立即锁屏</small></button>
+          <button class="action-btn" id="toolMonitor" type="button"><span><svg class="icon"><use href="#i-monitor"></use></svg></span><strong>关闭屏幕</strong><small>动鼠标唤醒</small></button>
+        </div>
+        <div class="url-row">
+          <div class="input-shell"><svg class="icon"><use href="#i-link"></use></svg><input id="urlInput" type="url" placeholder="粘贴一个网址，在电脑打开" autocomplete="off"></div>
+          <button class="btn primary small" id="urlOpen" type="button">打开</button>
+        </div>
+      </div>
+
+      <div class="device-card">
+        <div class="device-top"><div class="device-ico"><svg class="icon"><use href="#i-usb"></use></svg></div><div><strong id="deviceName">PulseDeck</strong><small id="deviceSub">USB 直连通道</small></div><span class="status-chip" id="deviceStatus">--</span></div>
+        <div class="device-rows">
+          <div><span>电脑端</span><strong id="deviceHost">--</strong></div>
+          <div><span>连接</span><strong id="deviceConn">--</strong></div>
+          <div><span>版本</span><strong id="deviceVersion">v1.2.0</strong></div>
+        </div>
+        <button class="text-btn" id="openDiag" type="button">连接诊断 <svg class="icon"><use href="#i-chevron-right"></use></svg></button>
+      </div>
+      <p class="footer-note">PulseDeck 只监听 127.0.0.1，数据不离开这台电脑。</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="nav-item is-active" type="button" data-tab="home"><span class="nav-ico"><svg class="icon"><use href="#i-home"></use></svg></span><span>概览</span></button>
+    <button class="nav-item" type="button" data-tab="lyrics"><span class="nav-ico"><svg class="icon"><use href="#i-lyrics"></use></svg></span><span>歌词</span></button>
+    <button class="nav-item" type="button" data-tab="perf"><span class="nav-ico"><svg class="icon"><use href="#i-perf"></use></svg></span><span>性能</span></button>
+    <button class="nav-item" type="button" data-tab="processes"><span class="nav-ico"><svg class="icon"><use href="#i-process"></use></svg></span><span>进程</span></button>
+    <button class="nav-item" type="button" data-tab="transfer"><span class="nav-ico"><svg class="icon"><use href="#i-transfer"></use></svg></span><span>传输</span></button>
+    <button class="nav-item" type="button" data-tab="tools"><span class="nav-ico"><svg class="icon"><use href="#i-tools"></use></svg></span><span>工具</span></button>
+    <div class="nav-glow" id="navGlow"></div>
+  </nav>
+</div>
+
+<div class="edge-clock" id="edgeClock" aria-label="当前时间，点按进入桌面时钟" title="点按进入桌面时钟" role="button" tabindex="0">
+  <strong id="clockTime">--:--</strong>
+  <span id="clockDate">--</span>
+</div>
+
+<!-- ============================== CONNECT OVERLAY ============================== -->
+<div class="connect-overlay" id="connectOverlay" aria-live="polite">
+  <div class="connect-bg" aria-hidden="true"></div>
+  <div class="connect-content">
+    <div class="connect-brand"><span class="brand-mark small"><svg viewBox="0 0 32 32"><path d="M2 18c3.4 0 4.2-7 7.2-7s3 13 6.1 13 3.4-16 6.4-16 2.7 10 5.3 10h5"/></svg></span><span>PulseDeck</span></div>
+    <div class="radar" aria-hidden="true">
+      <i></i><i></i><i></i>
+      <div class="radar-core"><svg class="icon"><use href="#i-usb"></use></svg></div>
+    </div>
+    <h2 id="connectTitle">正在寻找电脑</h2>
+    <p id="connectSub">保持数据线连接，电脑端运行 start.bat</p>
+    <ol class="connect-steps">
+      <li><span>1</span>用数据线把手机连到电脑</li>
+      <li><span>2</span>开启「开发者选项 → USB 调试」</li>
+      <li><span>3</span>电脑双击 <b>start.bat</b>，会自动握手</li>
+    </ol>
+    <div class="connect-log" id="connectLog">正在连接 127.0.0.1:18765…</div>
+    <button class="btn primary wide" id="retryConnect" type="button"><svg class="icon"><use href="#i-refresh"></use></svg>立即重连</button>
+    <button class="text-btn" id="connectHelp" type="button">连接不上？查看排查步骤</button>
+  </div>
+</div>
+
+<!-- ============================== SHEETS / MODALS ============================== -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<aside class="sheet" id="connSheet" aria-label="连接诊断">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head"><div><div class="eyebrow">DIAGNOSTICS</div><h3>连接诊断</h3></div><button class="icon-btn" data-close-sheet type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+  <div class="diag-list">
+    <div><span>WebSocket</span><strong id="diagWs">--</strong></div>
+    <div><span>USB 通道</span><strong id="diagUsb">--</strong></div>
+    <div><span>手机型号</span><strong id="diagPhone">--</strong></div>
+    <div><span>电脑端</span><strong id="diagHost">--</strong></div>
+    <div><span>服务版本</span><strong id="diagVersion">--</strong></div>
+    <div><span>错误信息</span><strong id="diagError">--</strong></div>
+  </div>
+  <p class="sheet-note">如果 USB 调试已开启但仍显示未连接，试着重新插拔数据线，或在电脑上重新运行 start.bat。部分手机需要把 USB 用途切到「传输文件」。</p>
+  <div class="btn-row">
+    <button class="btn" id="copyDiag" type="button"><svg class="icon"><use href="#i-copy"></use></svg>复制诊断</button>
+    <button class="btn primary" id="reconnectBtn" type="button"><svg class="icon"><use href="#i-refresh"></use></svg>重新连接</button>
+  </div>
+</aside>
+
+<aside class="sheet settings-sheet" id="settingsSheet" aria-label="外观与设置">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <div><div class="eyebrow">APPEARANCE</div><h3>外观与设置</h3></div>
+    <button class="icon-btn" data-close-sheet type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button>
+  </div>
+
+  <div class="setting-group">
+    <div class="setting-label"><h4>主题色</h4><span>只影响强调色</span></div>
+    <div class="theme-grid" id="themeGrid">
+      <button class="theme-chip is-active" data-theme="mint" type="button"><i class="dot"></i><span>薄荷</span></button>
+      <button class="theme-chip" data-theme="ice" type="button"><i class="dot"></i><span>冰川</span></button>
+      <button class="theme-chip" data-theme="violet" type="button"><i class="dot"></i><span>紫罗兰</span></button>
+      <button class="theme-chip" data-theme="amber" type="button"><i class="dot"></i><span>暖橙</span></button>
+      <button class="theme-chip" data-theme="rose" type="button"><i class="dot"></i><span>玫瑰</span></button>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <div class="setting-label"><h4>歌词字号</h4><span>歌词页与首页同步</span></div>
+    <div class="seg" id="lyricSizeSeg">
+      <button data-size="s" type="button">小</button>
+      <button data-size="m" class="is-active" type="button">标准</button>
+      <button data-size="l" type="button">大</button>
+      <button data-size="xl" type="button">超大</button>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <div class="setting-label"><h4>显示与动效</h4><span>立即生效</span></div>
+    <div class="setting-row">
+      <div><strong>时钟显示秒</strong><small>顶部时间和桌面时钟会显示秒</small></div>
+      <button class="switch" id="setSeconds" type="button" role="switch" aria-checked="false" aria-label="时钟显示秒"></button>
+    </div>
+    <div class="setting-row">
+      <div><strong>界面动效</strong><small>关闭后减少过渡与呼吸动画</small></div>
+      <button class="switch is-on" id="setMotion" type="button" role="switch" aria-checked="true" aria-label="界面动效"></button>
+    </div>
+    <div class="setting-row" id="keepAwakeRow">
+      <div><strong>屏幕常亮</strong><small id="keepAwakeHint">App 在前台时不自动熄屏</small></div>
+      <button class="switch is-on" id="setAwake" type="button" role="switch" aria-checked="true" aria-label="屏幕常亮"></button>
+    </div>
+  </div>
+
+  <p class="settings-foot" id="settingsVersion">PulseDeck · 设置只保存在这台手机</p>
+</aside>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-card">
+    <div class="modal-ico" id="confirmIcon"><svg class="icon"><use href="#i-lock"></use></svg></div>
+    <h3 id="confirmTitle">锁定电脑？</h3>
+    <p id="confirmBody">锁屏后需要输入电脑密码才能继续使用。</p>
+    <div class="btn-row">
+      <button class="btn" id="confirmCancel" type="button">取消</button>
+      <button class="btn danger" id="confirmOk" type="button">确定</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="quickUrlModal" role="dialog" aria-modal="true" aria-labelledby="quickUrlTitle" aria-hidden="true">
+  <div class="modal-card url-quick-card">
+    <div class="url-quick-head">
+      <div class="url-quick-ico"><svg class="icon"><use href="#i-link"></use></svg></div>
+      <div><div class="eyebrow">OPEN ON PC</div><h3 id="quickUrlTitle">在电脑打开网址</h3></div>
+    </div>
+    <p>从手机剪贴板读取，或手动粘贴一个链接；电脑会用默认浏览器打开。</p>
+    <div class="url-quick-input">
+      <svg class="icon"><use href="#i-link"></use></svg>
+      <input id="quickUrlInput" type="url" inputmode="url" placeholder="https://example.com" autocomplete="off">
+    </div>
+    <div class="url-quick-actions">
+      <button class="text-btn" id="quickUrlClipboard" type="button">读取手机剪贴板</button>
+      <div class="url-quick-buttons">
+        <button class="btn" id="quickUrlCancel" type="button">取消</button>
+        <button class="btn primary" id="quickUrlOpen" type="button">在电脑打开</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal screen-modal" id="screenModal" role="dialog" aria-modal="true" aria-label="电脑屏幕截图">
+  <div class="screen-card">
+    <div class="screen-card-head">
+      <div><div class="eyebrow">PC SCREEN</div><h3 id="screenTitle">电脑屏幕</h3></div>
+      <button class="icon-btn" id="screenClose" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="screen-stage"><img id="screenImage" alt="电脑屏幕截图"></div>
+    <div class="screen-card-foot">
+      <span class="screen-meta" id="screenMeta">--</span>
+      <div class="btn-row">
+        <button class="btn" id="screenAgain" type="button"><svg class="icon"><use href="#i-refresh"></use></svg>再拍一张</button>
+        <button class="btn primary" id="screenSave" type="button"><svg class="icon"><use href="#i-save"></use></svg>保存到手机</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ambient" id="ambient" role="dialog" aria-label="桌面时钟" aria-hidden="true">
+  <div class="ambient-bg" id="ambientBg"></div>
+  <div class="ambient-inner" id="ambientInner">
+    <div class="ambient-head">
+      <span class="ambient-brand"><i></i>PulseDeck · Desk Mode</span>
+      <span class="ambient-usb" id="ambientUsb"><i></i>USB 已连接</span>
+    </div>
+    <div class="ambient-main">
+      <div class="ambient-clock">
+        <strong id="ambientTime">--:--</strong>
+        <span id="ambientDate">--</span>
+      </div>
+      <div class="ambient-side">
+        <div class="ambient-track">
+          <div class="ambient-cover" id="ambientCover"><span>♫</span><img id="ambientArt" alt=""></div>
+          <div class="ambient-track-text">
+            <h3 id="ambientTitle">电脑很安静</h3>
+            <p id="ambientArtist">在电脑上播放音乐后会显示在这里</p>
+          </div>
+        </div>
+        <div class="ambient-stats">
+          <div class="ambient-stat"><span>CPU</span><strong id="ambientCpu">--</strong></div>
+          <div class="ambient-stat"><span>内存</span><strong id="ambientRam">--</strong></div>
+          <div class="ambient-stat"><span>网络</span><strong id="ambientNet">--</strong></div>
+          <div class="ambient-stat"><span>电量</span><strong id="ambientBattery">--</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="ambient-hint">轻触任意位置退出</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
