@@ -1,0 +1,26 @@
+# Generated / release artifacts
+runtime/
+dist/
+PulseDeck.apk
+*.zip
+
+# Local user data (transfer files, screenshots, caches)
+data/*
+!data/art/
+data/art/*
+!data/art/demo.png
+
+# Build caches and local SDK path
+app/.gradle/
+app/**/build/
+app/local.properties
+**/__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Local temp files
+.tmp*/
+.print-profile/
+*.log
+Thumbs.db
+.DS_Store
